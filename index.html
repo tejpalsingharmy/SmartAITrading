@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart AI Trading - V2.3 Live</title>
+<title>Smart AI Trading - V2.4 Live</title>
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
@@ -12,31 +12,90 @@ button{background:#2563eb;color:white;border:0;padding:10px 15px;border-radius:8
 button.active{background:#16a34a}
 input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 .stock{display:flex;justify-content:space-between;background:#0f172a;padding:12px;border-radius:10px;margin:6px 0}
-.green{color:#22c55e}.red{color:#ef4444}
 .hide{display:none}
+.tradingview-widget-container{margin:10px 0}
 </style>
 </head>
 <body>
-<h1>🤖 Smart AI Trading - V2.3 LIVE</h1>
-<p>Capital: ₹50,000 | Broker: SBI Securities | Source: Stooq - No Block</p>
+<h1>🤖 Smart AI Trading - V2.4 LIVE</h1>
+<p>Capital: ₹50,000 | Broker: SBI Securities | Source: TradingView + NSE Live</p>
 <div>
 <button onclick="show('dash',this)" class="active">Dashboard</button>
 <button onclick="show('scan',this)">Scanner Live</button>
 <button onclick="show('risk',this)">Risk Calculator</button>
 <button onclick="show('paper',this)">Paper Trading</button>
 </div>
+
 <div id="dash" class="card">
-<h2>📊 Dashboard</h2>
-<p>Stooq se Live Price - Yahoo ka block khatam!</p>
-<p id="liveTime">Loading...</p>
-<p id="source">Source: Stooq...</p>
-<p><b>Note:</b> Price 1-2 min delay ho sakta hai. Asli trade se pehle SBI App me check karein.</p>
+<h2>📊 Dashboard - Live Ticker</h2>
+<p>Neeche NSE ka asli Live Price chal raha hai - TradingView se.</p>
+<!-- TradingView Ticker Tape -->
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+"symbols": [
+{"proName": "NSE:SBIN","title": "SBIN"},
+{"proName": "NSE:HDFCBANK","title": "HDFCBANK"},
+{"proName": "NSE:RELIANCE","title": "RELIANCE"},
+{"proName": "NSE:TCS","title": "TCS"},
+{"proName": "NSE:INFY","title": "INFY"},
+{"proName": "NSE:ITC","title": "ITC"},
+{"proName": "NSE:TITAN","title": "TITAN"},
+{"proName": "NSE:TATAMOTORS","title": "TATAMOTORS"},
+{"proName": "NSE:LT","title": "LT"},
+{"proName": "NSE:ICICIBANK","title": "ICICIBANK"}
+],
+"showSymbolLogo": true,
+"colorTheme": "dark",
+"isTransparent": false,
+"displayMode": "adaptive",
+"locale": "in"
+}
+</script>
 </div>
+<p><b>Signal Rule:</b> Price upar ja raha hai = BUY socho, neeche ja raha hai = WAIT karo. Asli trade se pehle SBI App me price check karo.</p>
+</div>
+
 <div id="scan" class="card hide">
-<h2>🔍 Live Scanner</h2>
-<button onclick="loadLive()">🔄 Refresh Live Price</button>
-<div id="list">Loading live price...</div>
+<h2>🔍 Live Scanner - TradingView</h2>
+<p>Ye NSE ka asli Live Market Overview hai.</p>
+<!-- TradingView Market Overview -->
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+{
+"colorTheme": "dark",
+"dateRange": "1D",
+"showChart": true,
+"locale": "in",
+"tabs": [
+{
+"title": "Nifty 10",
+"symbols": [
+{"s": "NSE:SBIN","d": "SBIN"},
+{"s": "NSE:HDFCBANK","d": "HDFCBANK"},
+{"s": "NSE:RELIANCE","d": "RELIANCE"},
+{"s": "NSE:TCS","d": "TCS"},
+{"s": "NSE:INFY","d": "INFY"},
+{"s": "NSE:ITC","d": "ITC"},
+{"s": "NSE:TITAN","d": "TITAN"},
+{"s": "NSE:TATAMOTORS","d": "TATAMOTORS"},
+{"s": "NSE:LT","d": "LT"},
+{"s": "NSE:ICICIBANK","d": "ICICIBANK"}
+],
+"originalTitle": "Nifty 10"
+}
+],
+"width": "100%",
+"height": "600",
+"showSymbolLogo": true,
+"showFloatingTooltip": true
+}
+</script>
 </div>
+</div>
+
 <div id="risk" class="card hide">
 <h2>🧮 Risk Calculator</h2>
 Entry Price <input id="entry" type="number" value="1000">
@@ -46,6 +105,7 @@ Risk % <input id="riskp" type="number" value="1">
 <button onclick="calc()">Calculate</button>
 <div id="riskOut" style="margin-top:10px;line-height:1.8"></div>
 </div>
+
 <div id="paper" class="card hide">
 <h2>📝 Paper Trading</h2>
 Stock <input id="psym" placeholder="SBIN">
@@ -56,46 +116,14 @@ Target <input id="ptarget" type="number" placeholder="840">
 <button onclick="clearTrade()">Clear All</button>
 <div id="tradeList"></div>
 </div>
+
 <script>
-const stooqSyms="sbin.in,hdfcbank.in,reliance.in,lt.in,icicibank.in,tcs.in,infy.in,itc.in,titan.in,tatamotors.in";
-const names={"sbin.in":"SBIN","hdfcbank.in":"HDFCBANK","reliance.in":"RELIANCE","lt.in":"LT","icicibank.in":"ICICIBANK","tcs.in":"TCS","infy.in":"INFY","itc.in":"ITC","titan.in":"TITAN","tatamotors.in":"TATAMOTORS"};
 function show(id,btn){
  document.querySelectorAll('.card').forEach(c=>c.classList.add('hide'));
  document.getElementById(id).classList.remove('hide');
  document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
  if(btn) btn.classList.add('active');
- if(id=='scan') loadLive();
  if(id=='paper') showTrades();
-}
-async function loadLive(){
- document.getElementById('liveTime').innerText="Last Update: "+new Date().toLocaleTimeString('hi-IN');
- document.getElementById('list').innerHTML="Loading live price from Stooq...";
- let stooqUrl="https://stooq.com/q/l/?s="+stooqSyms+"&f=sd2t2ohlcv&h&e=csv";
- let urls=[stooqUrl,"https://api.allorigins.win/raw?url="+encodeURIComponent(stooqUrl)];
- for(let u of urls){
-  try{
-   let r=await fetch(u); let txt=await r.text();
-   if(!txt||txt.length<20) continue;
-   let lines=txt.trim().split("\n");
-   let html="";
-   for(let i=1;i<lines.length;i++){
-    let p=lines[i].split(",");
-    let sym=p[0].toLowerCase(); let close=parseFloat(p[6]); let open=parseFloat(p[3]);
-    if(!close) continue;
-    let ch=((close-open)/open*100).toFixed(2);
-    let sig = ch>0.5 ? "BUY ✅" : ch<-0.5 ? "AVOID 🔴" : "WAIT 🟡";
-    let col = ch>=0 ? "green" : "red";
-    html+=`<div class="stock"><div><b>${names[sym]||sym}</b><br><span class="${col}">₹${close} (${ch}%)</span></div><div><b>${sig}</b></div></div>`;
-   }
-   if(html){
-    document.getElementById('list').innerHTML=html;
-    document.getElementById('source').innerText="Source: Stooq se price aa gaya ✅";
-    return;
-   }
-  }catch(e){ continue; }
- }
- document.getElementById('list').innerHTML="Price nahi aaya. 1 min baad Refresh dabao.";
- document.getElementById('source').innerText="Source: Stooq busy hai, thodi der baad try karo.";
 }
 function calc(){
  let e=+document.getElementById('entry').value; let s=+document.getElementById('sl').value;
@@ -113,7 +141,6 @@ function showTrades(){
  document.getElementById('tradeList').innerHTML=arr.map(t=>`<div class="stock"><div><b>${t.sym}</b> - Entry ₹${t.e} | SL ₹${t.sl} | Target ₹${t.tg}<br><small>${t.date}</small></div></div>`).join('');
 }
 function clearTrade(){localStorage.removeItem('trades');showTrades();}
-loadLive(); setInterval(loadLive,30000);
 </script>
 </body>
 </html>
