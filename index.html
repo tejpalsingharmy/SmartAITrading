@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart AI Trading - V2.4 Live</title>
+<title>Smart AI Trading - V2.5 Light Live</title>
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
@@ -13,12 +13,11 @@ button.active{background:#16a34a}
 input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 .stock{display:flex;justify-content:space-between;background:#0f172a;padding:12px;border-radius:10px;margin:6px 0}
 .hide{display:none}
-.tradingview-widget-container{margin:10px 0}
 </style>
 </head>
 <body>
-<h1>🤖 Smart AI Trading - V2.4 LIVE</h1>
-<p>Capital: ₹50,000 | Broker: SBI Securities | Source: TradingView + NSE Live</p>
+<h1>🤖 Smart AI Trading - V2.5 LIGHT LIVE</h1>
+<p>Capital: ₹50,000 | Broker: SBI Securities | Source: TradingView Light</p>
 <div>
 <button onclick="show('dash',this)" class="active">Dashboard</button>
 <button onclick="show('scan',this)">Scanner Live</button>
@@ -28,8 +27,7 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 
 <div id="dash" class="card">
 <h2>📊 Dashboard - Live Ticker</h2>
-<p>Neeche NSE ka asli Live Price chal raha hai - TradingView se.</p>
-<!-- TradingView Ticker Tape -->
+<p>Neeche NSE ka Live Price chal raha hai. 10 sec wait karo.</p>
 <div class="tradingview-widget-container">
 <div class="tradingview-widget-container__widget"></div>
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
@@ -54,46 +52,37 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 }
 </script>
 </div>
-<p><b>Signal Rule:</b> Price upar ja raha hai = BUY socho, neeche ja raha hai = WAIT karo. Asli trade se pehle SBI App me price check karo.</p>
+<p><b>Kaise use karein:</b> Upar patti me price dekh ke, Risk Calculator me Entry daalo, fir Paper Trading me trade save karo. Agar price na dikhe toh WiFi pe kholo ya Refresh karo.</p>
 </div>
 
 <div id="scan" class="card hide">
-<h2>🔍 Live Scanner - TradingView</h2>
-<p>Ye NSE ka asli Live Market Overview hai.</p>
-<!-- TradingView Market Overview -->
+<h2>🔍 Live Scanner</h2>
+<p>Live Ticker - Sabse halka, sabse tez.</p>
 <div class="tradingview-widget-container">
 <div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
 {
-"colorTheme": "dark",
-"dateRange": "1D",
-"showChart": true,
-"locale": "in",
-"tabs": [
-{
-"title": "Nifty 10",
 "symbols": [
-{"s": "NSE:SBIN","d": "SBIN"},
-{"s": "NSE:HDFCBANK","d": "HDFCBANK"},
-{"s": "NSE:RELIANCE","d": "RELIANCE"},
-{"s": "NSE:TCS","d": "TCS"},
-{"s": "NSE:INFY","d": "INFY"},
-{"s": "NSE:ITC","d": "ITC"},
-{"s": "NSE:TITAN","d": "TITAN"},
-{"s": "NSE:TATAMOTORS","d": "TATAMOTORS"},
-{"s": "NSE:LT","d": "LT"},
-{"s": "NSE:ICICIBANK","d": "ICICIBANK"}
+{"proName": "NSE:SBIN","title": "SBIN"},
+{"proName": "NSE:HDFCBANK","title": "HDFCBANK"},
+{"proName": "NSE:RELIANCE","title": "RELIANCE"},
+{"proName": "NSE:TCS","title": "TCS"},
+{"proName": "NSE:INFY","title": "INFY"},
+{"proName": "NSE:ITC","title": "ITC"},
+{"proName": "NSE:TITAN","title": "TITAN"},
+{"proName": "NSE:TATAMOTORS","title": "TATAMOTORS"},
+{"proName": "NSE:LT","title": "LT"},
+{"proName": "NSE:ICICIBANK","title": "ICICIBANK"}
 ],
-"originalTitle": "Nifty 10"
-}
-],
-"width": "100%",
-"height": "600",
 "showSymbolLogo": true,
-"showFloatingTooltip": true
+"colorTheme": "dark",
+"isTransparent": false,
+"displayMode": "adaptive",
+"locale": "in"
 }
 </script>
 </div>
+<p><b>Tip:</b> Agar yahan price na aaye toh ek baar page ko Refresh karo ya WiFi pe kholo. TradingView ko thoda tez net chahiye.</p>
 </div>
 
 <div id="risk" class="card hide">
