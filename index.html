@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart AI Trading - V2.6 Final</title>
+<title>Smart AI Trading - V2.7 Lock</title>
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
@@ -11,15 +11,28 @@ h2{margin:0 0 10px;color:#38bdf8}
 button{background:#2563eb;color:white;border:0;padding:10px 15px;border-radius:8px;margin:5px 5px 5px 0;font-weight:bold}
 button.active{background:#16a34a}
 button.big{width:100%;padding:14px;font-size:16px;margin:8px 0}
-.green{background:#16a34a}.orange{background:#ea580c}
+.green{background:#16a34a}.orange{background:#ea580c}.red{background:#dc2626}
 input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 .stock{display:flex;justify-content:space-between;background:#0f172a;padding:12px;border-radius:10px;margin:6px 0}
 .hide{display:none}
+#loginBox{max-width:400px;margin:60px auto;text-align:center;background:#1e293b;padding:25px;border-radius:15px}
+#loginBox input{text-align:center;font-size:18px}
 </style>
 </head>
 <body>
-<h1>🤖 Smart AI Trading - V2.6 FINAL</h1>
-<p>Capital: ₹50,000 | Broker: SBI Securities | Mode: Stable - 100% Working</p>
+<div id="loginBox">
+<h1>🔒 Smart AI Trading</h1>
+<p>Apna ID-Password daalo</p>
+ID <input id="uid" placeholder="ID likho">
+Password <input id="upass" type="password" placeholder="Password likho">
+<button class="big green" onclick="doLogin()">Login / App Kholo</button>
+<p id="loginMsg" style="color:#f87171"></p>
+<p style="font-size:13px;color:#94a3b8">ID: TEJPAL<br>Password: 1234</p>
+</div>
+
+<div id="mainApp" class="hide">
+<h1>🤖 Smart AI Trading - V2.7 LOCK</h1>
+<p>Welcome Tejpal | Capital: ₹50,000 | Broker: SBI Securities <button class="red" onclick="doLogout()">Logout</button></p>
 <div>
 <button onclick="show('dash',this)" class="active">Dashboard</button>
 <button onclick="show('scan',this)">Scanner</button>
@@ -29,27 +42,25 @@ input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 
 <div id="dash" class="card">
 <h2>📊 Dashboard - Live Price</h2>
-<p>Live Price ke liye neeche kisi ek button pe click karo. Price dekh ke wapas aake Risk Calculator me daalo. Ye 100% chalega.</p>
+<p>Live Price ke liye neeche kisi ek button pe click karo.</p>
 <button class="big green" onclick="window.open('https://www.google.com/finance/quote/SBIN:NSE','_blank')">📈 Google pe SBIN Live Price Dekho</button>
 <button class="big" onclick="window.open('https://www.google.com/finance/markets/most-active','_blank')">📊 Google pe Saare Stocks Live Dekho</button>
 <button class="big orange" onclick="window.open('https://in.tradingview.com/symbols/NSE-SBIN/','_blank')">📉 TradingView pe SBIN Chart Dekho</button>
-<p><b>Kaise use karein:</b><br>1. Upar wale button se Live Price dekho<br>2. Risk Calculator me Entry + SL daalo<br>3. Paper Trading me trade save karo</p>
 </div>
 
 <div id="scan" class="card hide">
 <h2>🔍 Scanner - Manual Live</h2>
-<p>SBI App / Google se price dekh ke yahan daalo, Signal apne aap ban jayega.</p>
 Stock <select id="sname"><option>SBIN</option><option>HDFCBANK</option><option>RELIANCE</option><option>TCS</option><option>INFY</option><option>ITC</option><option>TITAN</option><option>TATAMOTORS</option><option>LT</option><option>ICICIBANK</option></select>
-Aaj ka Live Price <input id="livep" type="number" placeholder="Jaise 850">
-Kal ka Close Price <input id="prevp" type="number" placeholder="Jaise 840">
+Aaj ka Live Price <input id="livep" type="number" placeholder="Jaise 1138">
+Kal ka Close Price <input id="prevp" type="number" placeholder="Jaise 1130">
 <button onclick="checkSignal()">Signal Dekho</button>
 <div id="sigOut" style="margin-top:10px;line-height:1.8;font-size:18px"></div>
 </div>
 
 <div id="risk" class="card hide">
 <h2>🧮 Risk Calculator</h2>
-Entry Price <input id="entry" type="number" value="1000">
-Stop Loss <input id="sl" type="number" value="970">
+Entry Price <input id="entry" type="number" value="1138">
+Stop Loss <input id="sl" type="number" value="1125">
 Capital <input id="cap" type="number" value="50000">
 Risk % <input id="riskp" type="number" value="1">
 <button onclick="calc()">Calculate</button>
@@ -59,19 +70,39 @@ Risk % <input id="riskp" type="number" value="1">
 <div id="paper" class="card hide">
 <h2>📝 Paper Trading</h2>
 Stock <input id="psym" placeholder="SBIN">
-Entry <input id="pentry" type="number" placeholder="800">
-Stop Loss <input id="psl" type="number" placeholder="780">
-Target <input id="ptarget" type="number" placeholder="840">
+Entry <input id="pentry" type="number" placeholder="1138">
+Stop Loss <input id="psl" type="number" placeholder="1125">
+Target <input id="ptarget" type="number" placeholder="1150">
 <button onclick="saveTrade()">Save Practice Trade</button>
 <button onclick="clearTrade()">Clear All</button>
 <div id="tradeList"></div>
 </div>
+</div>
 
 <script>
+function doLogin(){
+ let u=document.getElementById('uid').value.trim().toUpperCase();
+ let p=document.getElementById('upass').value.trim();
+ if(u=="TEJPAL" && p=="1234"){
+   sessionStorage.setItem('logged','yes');
+   document.getElementById('loginBox').classList.add('hide');
+   document.getElementById('mainApp').classList.remove('hide');
+ } else {
+   document.getElementById('loginMsg').innerText="Galat ID ya Password! Fir se try karo.";
+ }
+}
+function doLogout(){
+ sessionStorage.removeItem('logged');
+ location.reload();
+}
+if(sessionStorage.getItem('logged')=='yes'){
+ document.getElementById('loginBox').classList.add('hide');
+ document.getElementById('mainApp').classList.remove('hide');
+}
 function show(id,btn){
- document.querySelectorAll('.card').forEach(c=>c.classList.add('hide'));
+ document.querySelectorAll('#mainApp .card').forEach(c=>c.classList.add('hide'));
  document.getElementById(id).classList.remove('hide');
- document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('#mainApp button').forEach(b=>b.classList.remove('active'));
  if(btn) btn.classList.add('active');
  if(id=='paper') showTrades();
 }
@@ -82,7 +113,7 @@ function checkSignal(){
  if(!live||!prev){alert('Dono price daalo');return;}
  let ch=((live-prev)/prev*100).toFixed(2);
  let sig = ch>0.5 ? "BUY ✅ - Price upar ja raha hai" : ch<-0.5 ? "AVOID 🔴 - Price neeche ja raha hai" : "WAIT 🟡 - Price ruka hua hai";
- document.getElementById('sigOut').innerHTML=`<b>${s} - ₹${live} (${ch}%)</b><br><b>${sig}</b><br>Ab is price ko Risk Calculator me daalo.`;
+ document.getElementById('sigOut').innerHTML=`<b>${s} - ₹${live} (${ch}%)</b><br><b>${sig}</b>`;
 }
 function calc(){
  let e=+document.getElementById('entry').value; let s=+document.getElementById('sl').value;
