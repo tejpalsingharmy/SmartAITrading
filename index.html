@@ -3,43 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart AI Trading - V2 Live</title>
+<title>Smart AI Trading - V2.1 Live</title>
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
 h2{margin:0 0 10px;color:#38bdf8}
 button{background:#2563eb;color:white;border:0;padding:10px 15px;border-radius:8px;margin:5px 5px 5px 0;font-weight:bold}
 button.active{background:#16a34a}
-input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
+input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 .stock{display:flex;justify-content:space-between;background:#0f172a;padding:12px;border-radius:10px;margin:6px 0}
-.green{color:#22c55e}.red{color:#ef4444}.yellow{color:#facc15}
+.green{color:#22c55e}.red{color:#ef4444}
 .hide{display:none}
 </style>
 </head>
 <body>
-<h1>🤖 Smart AI Trading - V2 LIVE</h1>
-<p>Capital: ₹50,000 | Broker: SBI Securities | Mode: Live Price</p>
-
+<h1>🤖 Smart AI Trading - V2.1 LIVE</h1>
+<p>Capital: ₹50,000 | Broker: SBI Securities | Mode: Live Price - Fast</p>
 <div>
 <button onclick="show('dash',this)" class="active">Dashboard</button>
 <button onclick="show('scan',this)">Scanner Live</button>
 <button onclick="show('risk',this)">Risk Calculator</button>
 <button onclick="show('paper',this)">Paper Trading</button>
 </div>
-
 <div id="dash" class="card">
 <h2>📊 Dashboard</h2>
-<p>Nifty 50 Live Scanner - Price har 30 sec me update hoga.</p>
+<p>Nifty 10 Live Scanner - Ab 1 hi request me sabka price aayega.</p>
 <p id="liveTime">Loading...</p>
-<p><b>Note:</b> Price Yahoo Finance se hai, 1-2 min delay ho sakta hai. Asli trade se pehle SBI App me price check karein.</p>
+<p><b>Note:</b> Price Yahoo Finance se hai, 1-2 min delay ho sakta hai. Asli trade se pehle SBI App me check karein.</p>
 </div>
-
 <div id="scan" class="card hide">
 <h2>🔍 Live Scanner</h2>
 <button onclick="loadLive()">🔄 Refresh Live Price</button>
 <div id="list">Loading live price...</div>
 </div>
-
 <div id="risk" class="card hide">
 <h2>🧮 Risk Calculator</h2>
 Entry Price <input id="entry" type="number" value="1000">
@@ -49,7 +45,6 @@ Risk % <input id="riskp" type="number" value="1">
 <button onclick="calc()">Calculate</button>
 <div id="riskOut" style="margin-top:10px;line-height:1.8"></div>
 </div>
-
 <div id="paper" class="card hide">
 <h2>📝 Paper Trading</h2>
 Stock <input id="psym" placeholder="SBIN">
@@ -60,13 +55,9 @@ Target <input id="ptarget" type="number" placeholder="840">
 <button onclick="clearTrade()">Clear All</button>
 <div id="tradeList"></div>
 </div>
-
 <script>
-const stocks=[
- {n:"SBIN",s:"SBIN.NS"},{n:"HDFCBANK",s:"HDFCBANK.NS"},{n:"RELIANCE",s:"RELIANCE.NS"},
- {n:"LT",s:"LT.NS"},{n:"ICICIBANK",s:"ICICIBANK.NS"},{n:"TCS",s:"TCS.NS"},
- {n:"INFY",s:"INFY.NS"},{n:"ITC",s:"ITC.NS"},{n:"TITAN",s:"TITAN.NS"},{n:"TATAMOTORS",s:"TATAMOTORS.NS"}
-];
+const symbols="SBIN.NS,HDFCBANK.NS,RELIANCE.NS,LT.NS,ICICIBANK.NS,TCS.NS,INFY.NS,ITC.NS,TITAN.NS,TATAMOTORS.NS";
+const names={"SBIN.NS":"SBIN","HDFCBANK.NS":"HDFCBANK","RELIANCE.NS":"RELIANCE","LT.NS":"LT","ICICIBANK.NS":"ICICIBANK","TCS.NS":"TCS","INFY.NS":"INFY","ITC.NS":"ITC","TITAN.NS":"TITAN","TATAMOTORS.NS":"TATAMOTORS"};
 function show(id,btn){
  document.querySelectorAll('.card').forEach(c=>c.classList.add('hide'));
  document.getElementById(id).classList.remove('hide');
@@ -77,31 +68,29 @@ function show(id,btn){
 }
 async function loadLive(){
  document.getElementById('liveTime').innerText="Last Update: "+new Date().toLocaleTimeString('hi-IN');
- let html="";
- for(let st of stocks){
-  try{
-   let url="https://api.allorigins.win/raw?url="+encodeURIComponent("https://query1.finance.yahoo.com/v8/finance/chart/"+st.s);
-   let r=await fetch(url); let j=await r.json();
-   let p=j.chart.result[0].meta.regularMarketPrice;
-   let prev=j.chart.result[0].meta.chartPreviousClose;
-   let ch=((p-prev)/prev*100).toFixed(2);
+ document.getElementById('list').innerHTML="Loading live price...";
+ try{
+  let yahoo="https://query1.finance.yahoo.com/v7/finance/quote?symbols="+symbols;
+  let url="https://api.allorigins.win/raw?url="+encodeURIComponent(yahoo);
+  let r=await fetch(url); let j=await r.json();
+  let arr=j.quoteResponse.result;
+  let html="";
+  arr.forEach(q=>{
+   let p=q.regularMarketPrice; let ch=q.regularMarketChangePercent.toFixed(2);
    let sig = ch>0.5 ? "BUY ✅" : ch<-0.5 ? "AVOID 🔴" : "WAIT 🟡";
    let col = ch>=0 ? "green" : "red";
-   html+=`<div class="stock"><div><b>${st.n}</b><br><span class="${col}">₹${p} (${ch}%)</span></div><div><b>${sig}</b></div></div>`;
-  }catch(e){
-   html+=`<div class="stock"><div><b>${st.n}</b></div><div>Loading...</div></div>`;
-  }
+   html+=`<div class="stock"><div><b>${names[q.symbol]||q.symbol}</b><br><span class="${col}">₹${p} (${ch}%)</span></div><div><b>${sig}</b></div></div>`;
+  });
+  document.getElementById('list').innerHTML=html;
+ }catch(e){
+  document.getElementById('list').innerHTML="Price nahi aaya. Refresh dabao ya 1 min baad try karo.";
  }
- document.getElementById('list').innerHTML=html;
 }
 function calc(){
- let e=+document.getElementById('entry').value;
- let s=+document.getElementById('sl').value;
- let c=+document.getElementById('cap').value;
- let rp=+document.getElementById('riskp').value;
+ let e=+document.getElementById('entry').value; let s=+document.getElementById('sl').value;
+ let c=+document.getElementById('cap').value; let rp=+document.getElementById('riskp').value;
  let allowed=c*rp/100; let perShare=e-s; let qty=Math.floor(allowed/perShare);
- let invest=qty*e;
- document.getElementById('riskOut').innerHTML=`Allowed Risk: ₹${allowed}<br>Risk Per Share: ₹${perShare}<br><b>Suggested Qty: ${qty} shares</b><br>Investment: ₹${invest}<br>SL Risk: ₹${qty*perShare}`;
+ document.getElementById('riskOut').innerHTML=`Allowed Risk: ₹${allowed}<br>Risk Per Share: ₹${perShare}<br><b>Suggested Qty: ${qty} shares</b><br>Investment: ₹${qty*e}<br>SL Risk: ₹${qty*perShare}`;
 }
 function saveTrade(){
  let t={sym:document.getElementById('psym').value.toUpperCase(),e:document.getElementById('pentry').value,sl:document.getElementById('psl').value,tg:document.getElementById('ptarget').value,date:new Date().toLocaleString('hi-IN')};
@@ -110,7 +99,7 @@ function saveTrade(){
 function showTrades(){
  let arr=JSON.parse(localStorage.getItem('trades')||'[]');
  if(arr.length==0){document.getElementById('tradeList').innerHTML="<p>Abhi koi trade nahi hai.</p>";return;}
- document.getElementById('tradeList').innerHTML=arr.map((t,i)=>`<div class="stock"><div><b>${t.sym}</b> - Entry ₹${t.e} | SL ₹${t.sl} | Target ₹${t.tg}<br><small>${t.date}</small></div></div>`).join('');
+ document.getElementById('tradeList').innerHTML=arr.map(t=>`<div class="stock"><div><b>${t.sym}</b> - Entry ₹${t.e} | SL ₹${t.sl} | Target ₹${t.tg}<br><small>${t.date}</small></div></div>`).join('');
 }
 function clearTrade(){localStorage.removeItem('trades');showTrades();}
 loadLive(); setInterval(loadLive,30000);
