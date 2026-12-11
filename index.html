@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart AI Trading - V2.2 Live</title>
+<title>Smart AI Trading - V2.3 Live</title>
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
@@ -17,8 +17,8 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 </style>
 </head>
 <body>
-<h1>🤖 Smart AI Trading - V2.2 LIVE</h1>
-<p>Capital: ₹50,000 | Broker: SBI Securities | Mode: Live Price - 3 Way Backup</p>
+<h1>🤖 Smart AI Trading - V2.3 LIVE</h1>
+<p>Capital: ₹50,000 | Broker: SBI Securities | Source: Stooq - No Block</p>
 <div>
 <button onclick="show('dash',this)" class="active">Dashboard</button>
 <button onclick="show('scan',this)">Scanner Live</button>
@@ -27,10 +27,10 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 </div>
 <div id="dash" class="card">
 <h2>📊 Dashboard</h2>
-<p>Ab 3 alag raste se Live Price aayega. Ek band hoga toh dusra chalega.</p>
+<p>Stooq se Live Price - Yahoo ka block khatam!</p>
 <p id="liveTime">Loading...</p>
-<p id="source">Source: Checking...</p>
-<p><b>Note:</b> Price Yahoo se hai, 1-2 min delay ho sakta hai. Asli trade se pehle SBI App me check karein.</p>
+<p id="source">Source: Stooq...</p>
+<p><b>Note:</b> Price 1-2 min delay ho sakta hai. Asli trade se pehle SBI App me check karein.</p>
 </div>
 <div id="scan" class="card hide">
 <h2>🔍 Live Scanner</h2>
@@ -57,8 +57,8 @@ Target <input id="ptarget" type="number" placeholder="840">
 <div id="tradeList"></div>
 </div>
 <script>
-const symbols="SBIN.NS,HDFCBANK.NS,RELIANCE.NS,LT.NS,ICICIBANK.NS,TCS.NS,INFY.NS,ITC.NS,TITAN.NS,TATAMOTORS.NS";
-const names={"SBIN.NS":"SBIN","HDFCBANK.NS":"HDFCBANK","RELIANCE.NS":"RELIANCE","LT.NS":"LT","ICICIBANK.NS":"ICICIBANK","TCS.NS":"TCS","INFY.NS":"INFY","ITC.NS":"ITC","TITAN.NS":"TITAN","TATAMOTORS.NS":"TATAMOTORS"};
+const stooqSyms="sbin.in,hdfcbank.in,reliance.in,lt.in,icicibank.in,tcs.in,infy.in,itc.in,titan.in,tatamotors.in";
+const names={"sbin.in":"SBIN","hdfcbank.in":"HDFCBANK","reliance.in":"RELIANCE","lt.in":"LT","icicibank.in":"ICICIBANK","tcs.in":"TCS","infy.in":"INFY","itc.in":"ITC","titan.in":"TITAN","tatamotors.in":"TATAMOTORS"};
 function show(id,btn){
  document.querySelectorAll('.card').forEach(c=>c.classList.add('hide'));
  document.getElementById(id).classList.remove('hide');
@@ -69,36 +69,33 @@ function show(id,btn){
 }
 async function loadLive(){
  document.getElementById('liveTime').innerText="Last Update: "+new Date().toLocaleTimeString('hi-IN');
- document.getElementById('list').innerHTML="Loading live price... 3 raste try ho rahe hain...";
- let yahoo="https://query1.finance.yahoo.com/v7/finance/quote?symbols="+symbols;
- let proxies=[
-  "https://api.allorigins.win/raw?url="+encodeURIComponent(yahoo),
-  "https://corsproxy.io/?url="+encodeURIComponent(yahoo),
-  "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(yahoo)
- ];
- let success=false;
- for(let i=0;i<proxies.length;i++){
+ document.getElementById('list').innerHTML="Loading live price from Stooq...";
+ let stooqUrl="https://stooq.com/q/l/?s="+stooqSyms+"&f=sd2t2ohlcv&h&e=csv";
+ let urls=[stooqUrl,"https://api.allorigins.win/raw?url="+encodeURIComponent(stooqUrl)];
+ for(let u of urls){
   try{
-   document.getElementById('source').innerText="Source: Rasta "+(i+1)+" try ho raha hai...";
-   let r=await fetch(proxies[i]); if(!r.ok) continue;
-   let j=await r.json();
-   let arr=j.quoteResponse.result; if(!arr||arr.length==0) continue;
+   let r=await fetch(u); let txt=await r.text();
+   if(!txt||txt.length<20) continue;
+   let lines=txt.trim().split("\n");
    let html="";
-   arr.forEach(q=>{
-    let p=q.regularMarketPrice; let ch=q.regularMarketChangePercent.toFixed(2);
+   for(let i=1;i<lines.length;i++){
+    let p=lines[i].split(",");
+    let sym=p[0].toLowerCase(); let close=parseFloat(p[6]); let open=parseFloat(p[3]);
+    if(!close) continue;
+    let ch=((close-open)/open*100).toFixed(2);
     let sig = ch>0.5 ? "BUY ✅" : ch<-0.5 ? "AVOID 🔴" : "WAIT 🟡";
     let col = ch>=0 ? "green" : "red";
-    html+=`<div class="stock"><div><b>${names[q.symbol]||q.symbol}</b><br><span class="${col}">₹${p} (${ch}%)</span></div><div><b>${sig}</b></div></div>`;
-   });
-   document.getElementById('list').innerHTML=html;
-   document.getElementById('source').innerText="Source: Rasta "+(i+1)+" se price aa gaya ✅";
-   success=true; break;
+    html+=`<div class="stock"><div><b>${names[sym]||sym}</b><br><span class="${col}">₹${close} (${ch}%)</span></div><div><b>${sig}</b></div></div>`;
+   }
+   if(html){
+    document.getElementById('list').innerHTML=html;
+    document.getElementById('source').innerText="Source: Stooq se price aa gaya ✅";
+    return;
+   }
   }catch(e){ continue; }
  }
- if(!success){
-  document.getElementById('list').innerHTML="Price nahi aaya. Yahoo abhi busy hai. 2 min baad Refresh dabao.";
-  document.getElementById('source').innerText="Source: Teenon raste band hain, thodi der baad try karo.";
- }
+ document.getElementById('list').innerHTML="Price nahi aaya. 1 min baad Refresh dabao.";
+ document.getElementById('source').innerText="Source: Stooq busy hai, thodi der baad try karo.";
 }
 function calc(){
  let e=+document.getElementById('entry').value; let s=+document.getElementById('sl').value;
