@@ -3,86 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart AI Trading - V2.5 Light Live</title>
+<title>Smart AI Trading - V2.6 Final</title>
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
 h2{margin:0 0 10px;color:#38bdf8}
 button{background:#2563eb;color:white;border:0;padding:10px 15px;border-radius:8px;margin:5px 5px 5px 0;font-weight:bold}
 button.active{background:#16a34a}
-input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
+button.big{width:100%;padding:14px;font-size:16px;margin:8px 0}
+.green{background:#16a34a}.orange{background:#ea580c}
+input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0}
 .stock{display:flex;justify-content:space-between;background:#0f172a;padding:12px;border-radius:10px;margin:6px 0}
 .hide{display:none}
 </style>
 </head>
 <body>
-<h1>🤖 Smart AI Trading - V2.5 LIGHT LIVE</h1>
-<p>Capital: ₹50,000 | Broker: SBI Securities | Source: TradingView Light</p>
+<h1>🤖 Smart AI Trading - V2.6 FINAL</h1>
+<p>Capital: ₹50,000 | Broker: SBI Securities | Mode: Stable - 100% Working</p>
 <div>
 <button onclick="show('dash',this)" class="active">Dashboard</button>
-<button onclick="show('scan',this)">Scanner Live</button>
+<button onclick="show('scan',this)">Scanner</button>
 <button onclick="show('risk',this)">Risk Calculator</button>
 <button onclick="show('paper',this)">Paper Trading</button>
 </div>
 
 <div id="dash" class="card">
-<h2>📊 Dashboard - Live Ticker</h2>
-<p>Neeche NSE ka Live Price chal raha hai. 10 sec wait karo.</p>
-<div class="tradingview-widget-container">
-<div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{
-"symbols": [
-{"proName": "NSE:SBIN","title": "SBIN"},
-{"proName": "NSE:HDFCBANK","title": "HDFCBANK"},
-{"proName": "NSE:RELIANCE","title": "RELIANCE"},
-{"proName": "NSE:TCS","title": "TCS"},
-{"proName": "NSE:INFY","title": "INFY"},
-{"proName": "NSE:ITC","title": "ITC"},
-{"proName": "NSE:TITAN","title": "TITAN"},
-{"proName": "NSE:TATAMOTORS","title": "TATAMOTORS"},
-{"proName": "NSE:LT","title": "LT"},
-{"proName": "NSE:ICICIBANK","title": "ICICIBANK"}
-],
-"showSymbolLogo": true,
-"colorTheme": "dark",
-"isTransparent": false,
-"displayMode": "adaptive",
-"locale": "in"
-}
-</script>
-</div>
-<p><b>Kaise use karein:</b> Upar patti me price dekh ke, Risk Calculator me Entry daalo, fir Paper Trading me trade save karo. Agar price na dikhe toh WiFi pe kholo ya Refresh karo.</p>
+<h2>📊 Dashboard - Live Price</h2>
+<p>Live Price ke liye neeche kisi ek button pe click karo. Price dekh ke wapas aake Risk Calculator me daalo. Ye 100% chalega.</p>
+<button class="big green" onclick="window.open('https://www.google.com/finance/quote/SBIN:NSE','_blank')">📈 Google pe SBIN Live Price Dekho</button>
+<button class="big" onclick="window.open('https://www.google.com/finance/markets/most-active','_blank')">📊 Google pe Saare Stocks Live Dekho</button>
+<button class="big orange" onclick="window.open('https://in.tradingview.com/symbols/NSE-SBIN/','_blank')">📉 TradingView pe SBIN Chart Dekho</button>
+<p><b>Kaise use karein:</b><br>1. Upar wale button se Live Price dekho<br>2. Risk Calculator me Entry + SL daalo<br>3. Paper Trading me trade save karo</p>
 </div>
 
 <div id="scan" class="card hide">
-<h2>🔍 Live Scanner</h2>
-<p>Live Ticker - Sabse halka, sabse tez.</p>
-<div class="tradingview-widget-container">
-<div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{
-"symbols": [
-{"proName": "NSE:SBIN","title": "SBIN"},
-{"proName": "NSE:HDFCBANK","title": "HDFCBANK"},
-{"proName": "NSE:RELIANCE","title": "RELIANCE"},
-{"proName": "NSE:TCS","title": "TCS"},
-{"proName": "NSE:INFY","title": "INFY"},
-{"proName": "NSE:ITC","title": "ITC"},
-{"proName": "NSE:TITAN","title": "TITAN"},
-{"proName": "NSE:TATAMOTORS","title": "TATAMOTORS"},
-{"proName": "NSE:LT","title": "LT"},
-{"proName": "NSE:ICICIBANK","title": "ICICIBANK"}
-],
-"showSymbolLogo": true,
-"colorTheme": "dark",
-"isTransparent": false,
-"displayMode": "adaptive",
-"locale": "in"
-}
-</script>
-</div>
-<p><b>Tip:</b> Agar yahan price na aaye toh ek baar page ko Refresh karo ya WiFi pe kholo. TradingView ko thoda tez net chahiye.</p>
+<h2>🔍 Scanner - Manual Live</h2>
+<p>SBI App / Google se price dekh ke yahan daalo, Signal apne aap ban jayega.</p>
+Stock <select id="sname"><option>SBIN</option><option>HDFCBANK</option><option>RELIANCE</option><option>TCS</option><option>INFY</option><option>ITC</option><option>TITAN</option><option>TATAMOTORS</option><option>LT</option><option>ICICIBANK</option></select>
+Aaj ka Live Price <input id="livep" type="number" placeholder="Jaise 850">
+Kal ka Close Price <input id="prevp" type="number" placeholder="Jaise 840">
+<button onclick="checkSignal()">Signal Dekho</button>
+<div id="sigOut" style="margin-top:10px;line-height:1.8;font-size:18px"></div>
 </div>
 
 <div id="risk" class="card hide">
@@ -113,6 +74,15 @@ function show(id,btn){
  document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
  if(btn) btn.classList.add('active');
  if(id=='paper') showTrades();
+}
+function checkSignal(){
+ let s=document.getElementById('sname').value;
+ let live=+document.getElementById('livep').value;
+ let prev=+document.getElementById('prevp').value;
+ if(!live||!prev){alert('Dono price daalo');return;}
+ let ch=((live-prev)/prev*100).toFixed(2);
+ let sig = ch>0.5 ? "BUY ✅ - Price upar ja raha hai" : ch<-0.5 ? "AVOID 🔴 - Price neeche ja raha hai" : "WAIT 🟡 - Price ruka hua hai";
+ document.getElementById('sigOut').innerHTML=`<b>${s} - ₹${live} (${ch}%)</b><br><b>${sig}</b><br>Ab is price ko Risk Calculator me daalo.`;
 }
 function calc(){
  let e=+document.getElementById('entry').value; let s=+document.getElementById('sl').value;
