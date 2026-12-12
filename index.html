@@ -126,6 +126,27 @@ function showTrades(){
 }
 function clearTrade(){localStorage.removeItem('trades');showTrades();}
  </script>
+ <div style="background:#fff;padding:10px;border-radius:12px;margin-top:20px">
+<h3>📈 LIVE CHART</h3>
+<div id="tradingview_chart" style="height:400px"></div>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+new TradingView.widget({
+"width":"100%","height":400,
+"symbol":"NSE:NIFTY",
+"interval":"15",
+"timezone":"Asia/Kolkata",
+"theme":"light",
+"style":"1",
+"locale":"in",
+"toolbar_bg":"#f1f3f6",
+"enable_publishing":false,
+"hide_top_toolbar":false,
+"save_image":false,
+"container_id":"tradingview_chart"
+});
+</script>
+</div>
 <div style="background:white;color:black;padding:15px;border-radius:12px;margin:15px">
 <h3 style="color:black;margin:0">🔍 Pattern Dekho</h3>
 <p style="color:#555;font-size:13px">Pichle 3 Low / High daalo</p>
