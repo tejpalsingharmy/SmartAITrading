@@ -78,7 +78,14 @@ Target <input id="ptarget" type="number" placeholder="1150">
 <div id="tradeList"></div>
 </div>
 </div>
-
+<div id="pattern" class="card hide">
+<h2>📊 Pattern Dekho</h2>
+Pehla Neeche <input id="p1" type="number" placeholder="940">
+Beech Upar <input id="p2" type="number" placeholder="1141">
+Dusra Neeche <input id="p3" type="number" placeholder="960">
+<button onclick="checkPattern()">Pattern Dekho</button>
+<div id="patternResult" style="margin-top:10px"></div>
+</div>
 <script>
 function doLogin(){
  let u=document.getElementById('uid').value.trim().toUpperCase();
@@ -131,6 +138,85 @@ function showTrades(){
  document.getElementById('tradeList').innerHTML=arr.map(t=>`<div class="stock"><div><b>${t.sym}</b> - Entry ₹${t.e} | SL ₹${t.sl} | Target ₹${t.tg}<br><small>${t.date}</small></div></div>`).join('');
 }
 function clearTrade(){localStorage.removeItem('trades');showTrades();}
+ </script>
+ <!-- PATTERN CHECKER -->
+<div style="background:white; padding:15px; border-radius:12px; margin-top:15px;">
+  <h3>📊 Pattern Dekho</h3>
+  <p style="font-size:13px;">Pichhle 3 point daalo</p>
+  
+  <input id="p1" type="number" placeholder="Pehla Neeche - jaise 940" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="p2" type="number" placeholder="Beech Upar - jaise 1141" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="p3" type="number" placeholder="Dusra Neeche - jaise 960" style="width:100%; padding:10px; margin:5px 0;">
+  
+  <button onclick="checkPattern()" style="width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; margin-top:8px;">Pattern Dekho</button>
+  <div id="patternResult" style="margin-top:10px; font-weight:bold;"></div>
+</div>
+function clearTrade(){...}
+</script>  <- ye naya add karo
+
+<!-- PATTERN CHECKER -->
+<div> ... Pattern wala box ... </div>
+
+function checkPattern(){ ... }  <- ye aise hi rehne do
+
+</script> <- ye sabse neeche wala band wala rehne do
+<script>
+function checkPattern(){
+  let a = Number(document.getElementById('p1').value);
+  let b = Number(document.getElementById('p2').value);
+  let c = Number(document.getElementById('p3').value);
+  let res = document.getElementById('patternResult');
+  if(!a || !b || !c){ res.innerHTML = "Teeno price daalo"; return; }
+  
+  // W Pattern - Dono neeche lagbhag barabar
+  if(Math.abs(a-c) < 30 && b > a && b > c){
+    res.innerHTML = "✅ W PATTERN - Neeche se Upar jane ka chance";
+    res.style.color = "green";
+  }
+  // M Pattern - Ulta
+  else if(b < a && b < c){
+    res.innerHTML = "⚠️ M PATTERN - Upar se Neeche girne ka chance";
+    res.style.color = "red";
+  }
+  else{
+    res.innerHTML = "🟡 TRIANGLE / WAIT - Abhi ruka hua hai";
+    res.style.color = "orange";
+  }
+}
+</script>
+</script>
+ 
+  <input id="p1" type="number" placeholder="Pehla Neeche - jaise 940" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="p2" type="number" placeholder="Beech Upar - jaise 1141" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="p3" type="number" placeholder="Dusra Neeche - jaise 960" style="width:100%; padding:10px; margin:5px 0;">
+  
+  <button onclick="checkPattern()" style="width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; margin-top:8px;">Pattern Dekho</button>
+  <div id="patternResult" style="margin-top:10px; font-weight:bold;"></div>
+</div>
+
+<script>
+function checkPattern(){
+  let a = Number(document.getElementById('p1').value);
+  let b = Number(document.getElementById('p2').value);
+  let c = Number(document.getElementById('p3').value);
+  let res = document.getElementById('patternResult');
+  if(!a || !b || !c){ res.innerHTML = "Teeno price daalo"; return; }
+  
+  // W Pattern - Dono neeche lagbhag barabar
+  if(Math.abs(a-c) < 30 && b > a && b > c){
+    res.innerHTML = "✅ W PATTERN - Neeche se Upar jane ka chance";
+    res.style.color = "green";
+  }
+  // M Pattern - Ulta
+  else if(b < a && b < c){
+    res.innerHTML = "⚠️ M PATTERN - Upar se Neeche girne ka chance";
+    res.style.color = "red";
+  }
+  else{
+    res.innerHTML = "🟡 TRIANGLE / WAIT - Abhi ruka hua hai";
+    res.style.color = "orange";
+  }
+}
 </script>
 </body>
 </html>
