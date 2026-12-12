@@ -29,7 +29,6 @@ Password <input id="upass" type="password" placeholder="Password likho">
 <p id="loginMsg" style="color:#f87171"></p>
 <p style="font-size:13px;color:#94a3b8">ID: TEJPAL<br>Password: 1234</p>
 </div>
-
 <div id="mainApp" class="hide">
 <h1>🤖 Smart AI Trading - V2.7 LOCK</h1>
 <p>Welcome Tejpal | Capital: ₹50,000 | Broker: SBI Securities <button class="red" onclick="doLogout()">Logout</button></p>
@@ -39,7 +38,6 @@ Password <input id="upass" type="password" placeholder="Password likho">
 <button onclick="show('risk',this)">Risk Calculator</button>
 <button onclick="show('paper',this)">Paper Trading</button>
 </div>
-
 <div id="dash" class="card">
 <h2>📊 Dashboard - Live Price</h2>
 <p>Live Price ke liye neeche kisi ek button pe click karo.</p>
@@ -47,7 +45,6 @@ Password <input id="upass" type="password" placeholder="Password likho">
 <button class="big" onclick="window.open('https://www.google.com/finance/markets/most-active','_blank')">📊 Google pe Saare Stocks Live Dekho</button>
 <button class="big orange" onclick="window.open('https://in.tradingview.com/symbols/NSE-SBIN/','_blank')">📉 TradingView pe SBIN Chart Dekho</button>
 </div>
-
 <div id="scan" class="card hide">
 <h2>🔍 Scanner - Manual Live</h2>
 Stock <select id="sname"><option>SBIN</option><option>HDFCBANK</option><option>RELIANCE</option><option>TCS</option><option>INFY</option><option>ITC</option><option>TITAN</option><option>TATAMOTORS</option><option>LT</option><option>ICICIBANK</option></select>
@@ -56,7 +53,6 @@ Kal ka Close Price <input id="prevp" type="number" placeholder="Jaise 1130">
 <button onclick="checkSignal()">Signal Dekho</button>
 <div id="sigOut" style="margin-top:10px;line-height:1.8;font-size:18px"></div>
 </div>
-
 <div id="risk" class="card hide">
 <h2>🧮 Risk Calculator</h2>
 Entry Price <input id="entry" type="number" value="1138">
@@ -66,7 +62,6 @@ Risk % <input id="riskp" type="number" value="1">
 <button onclick="calc()">Calculate</button>
 <div id="riskOut" style="margin-top:10px;line-height:1.8"></div>
 </div>
-
 <div id="paper" class="card hide">
 <h2>📝 Paper Trading</h2>
 Stock <input id="psym" placeholder="SBIN">
@@ -147,11 +142,9 @@ function clearTrade(){localStorage.removeItem('trades');showTrades();}
   <input id="p1" type="number" placeholder="Pehla Neeche - jaise 940" style="width:100%; padding:10px; margin:5px 0;">
   <input id="p2" type="number" placeholder="Beech Upar - jaise 1141" style="width:100%; padding:10px; margin:5px 0;">
   <input id="p3" type="number" placeholder="Dusra Neeche - jaise 960" style="width:100%; padding:10px; margin:5px 0;">
-  
   <button onclick="checkPattern()" style="width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; margin-top:8px;">Pattern Dekho</button>
   <div id="patternResult" style="margin-top:10px; font-weight:bold;"></div>
 </div>
-<- ye sabse neeche wala band wala rehne do
 <script>
 function checkPattern(){
   let a = Number(document.getElementById('p1').value);
@@ -159,8 +152,7 @@ function checkPattern(){
   let c = Number(document.getElementById('p3').value);
   let res = document.getElementById('patternResult');
   if(!a || !b || !c){ res.innerHTML = "Teeno price daalo"; return; }
-  
-  // W Pattern - Dono neeche lagbhag barabar
+   // W Pattern - Dono neeche lagbhag barabar
   if(Math.abs(a-c) < 30 && b > a && b > c){
     res.innerHTML = "✅ W PATTERN - Neeche se Upar jane ka chance";
     res.style.color = "green";
@@ -176,39 +168,6 @@ function checkPattern(){
   }
 }
 </script>
-</script>
- 
-  <input id="p1" type="number" placeholder="Pehla Neeche - jaise 940" style="width:100%; padding:10px; margin:5px 0;">
-  <input id="p2" type="number" placeholder="Beech Upar - jaise 1141" style="width:100%; padding:10px; margin:5px 0;">
-  <input id="p3" type="number" placeholder="Dusra Neeche - jaise 960" style="width:100%; padding:10px; margin:5px 0;">
-  
-  <button onclick="checkPattern()" style="width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; margin-top:8px;">Pattern Dekho</button>
-  <div id="patternResult" style="margin-top:10px; font-weight:bold;"></div>
-</div>
-
-<script>
-function checkPattern(){
-  let a = Number(document.getElementById('p1').value);
-  let b = Number(document.getElementById('p2').value);
-  let c = Number(document.getElementById('p3').value);
-  let res = document.getElementById('patternResult');
-  if(!a || !b || !c){ res.innerHTML = "Teeno price daalo"; return; }
-  
-  // W Pattern - Dono neeche lagbhag barabar
-  if(Math.abs(a-c) < 30 && b > a && b > c){
-    res.innerHTML = "✅ W PATTERN - Neeche se Upar jane ka chance";
-    res.style.color = "green";
-  }
-  // M Pattern - Ulta
-  else if(b < a && b < c){
-    res.innerHTML = "⚠️ M PATTERN - Upar se Neeche girne ka chance";
-    res.style.color = "red";
-  }
-  else{
-    res.innerHTML = "🟡 TRIANGLE / WAIT - Abhi ruka hua hai";
-    res.style.color = "orange";
-  }
-}
-</script>
-</body>
+ </body>
 </html>
+  
