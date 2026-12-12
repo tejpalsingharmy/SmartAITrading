@@ -73,14 +73,6 @@ Target <input id="ptarget" type="number" placeholder="1150">
 <div id="tradeList"></div>
 </div>
 </div>
-<div id="pattern" class="card hide">
-<h2>📊 Pattern Dekho</h2>
-Pehla Neeche <input id="p1" type="number" placeholder="940">
-Beech Upar <input id="p2" type="number" placeholder="1141">
-Dusra Neeche <input id="p3" type="number" placeholder="960">
-<button onclick="checkPattern()">Pattern Dekho</button>
-<div id="patternResult" style="margin-top:10px"></div>
-</div>
 <script>
 function doLogin(){
  let u=document.getElementById('uid').value.trim().toUpperCase();
@@ -146,6 +138,7 @@ function clearTrade(){localStorage.removeItem('trades');showTrades();}
   <div id="patternResult" style="margin-top:10px; font-weight:bold;"></div>
 </div>
 <script>
+ <script>
 function checkPattern(){
   let a = Number(document.getElementById('p1').value);
   let b = Number(document.getElementById('p2').value);
