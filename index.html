@@ -27,7 +27,6 @@ ID <input id="uid" placeholder="ID likho">
 Password <input id="upass" type="password" placeholder="Password likho">
 <button class="big green" onclick="doLogin()">Login / App Kholo</button>
 <p id="loginMsg" style="color:#f87171"></p>
-<p style="font-size:13px;color:#94a3b8">ID: TEJPAL<br>Password: 1234</p>
 </div>
 <div id="mainApp" class="hide">
 <h1>🤖 Smart AI Trading - V2.7 LOCK</h1>
@@ -77,7 +76,7 @@ Target <input id="ptarget" type="number" placeholder="1150">
 function doLogin(){
  let u=document.getElementById('uid').value.trim().toUpperCase();
  let p=document.getElementById('upass').value.trim();
- if(u=="TEJPAL" && p=="1234"){
+ if(u=="TEJPAL" && p=="Tejpal@0000"){
    sessionStorage.setItem('logged','yes');
    document.getElementById('loginBox').classList.add('hide');
    document.getElementById('mainApp').classList.remove('hide');
