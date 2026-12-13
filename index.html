@@ -176,6 +176,35 @@ if(b<a && b<c && Math.abs(a-c)<30){r.innerHTML="🔻 M PATTERN - Upar se Neeche 
 r.innerHTML="❌ Koi clear Pattern nahi";
  }
 </script>
+ <div style="background:#111; color:white; padding:15px; border-radius:10px; text-align:center; font-family:Arial;">
+  <h3>SBI - BUY / SELL Signal</h3>
+  <p>Apna Daam Daalo:</p>
+  <input id="price" type="number" placeholder="Jaise 1140" style="padding:10px; font-size:18px; width:150px; text-align:center;">
+  <br><br>
+  <button onclick="checkSignal()" style="padding:10px 20px; background:yellow; font-size:18px; font-weight:bold; border:none; border-radius:5px;">CHECK KARO</button>
+  <h2 id="result" style="margin-top:15px;">---</h2>
+</div>
+
+<script>
+function checkSignal(){
+  var p = document.getElementById("price").value;
+  var r = document.getElementById("result");
+  if(p == ""){
+    r.innerHTML = "Pehle daam daalo";
+    return;
+  }
+  if(p <= 1000){
+    r.innerHTML = "✅ BUY KARO - Neeche hai, sasta hai";
+    r.style.color = "#00ff00";
+  } else if(p >= 1141){
+    r.innerHTML = "🔴 SELL KARO - Upar hai, mehenga hai";
+    r.style.color = "red";
+  } else {
+    r.innerHTML = "🟡 WAIT KARO - Beech me hai, mat karo";
+    r.style.color = "yellow";
+  }
+}
+</script>
  </body>
 </html>
   
