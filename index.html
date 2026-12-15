@@ -132,31 +132,6 @@ function clearTrade(){localStorage.removeItem('trades');showTrades();}
 <script>
 new TradingView.widget({
 "width":"100%","height":400,
- //@version=5
-indicator("Tezi Ke Sanket (Bullish Signal)", overlay=true)
-
-// 1. Indicators ki settings
-ema50 = ta.ema(close, 50)
-rsi = ta.rsi(close, 14)
-
-// Chart par 50 EMA ki line dikhayein
-plot(ema50, color=color.blue, linewidth=2, title="50 EMA Trend Line")
-
-// 2. Bullish Engulfing Candle ki pehchan
-prevBearish = close[1] < open[1] // Pichli candle laal ho
-currBullish = close > open       // Current candle hari ho
-engulfing = close > open[1] and open < close[1] // Hari candle ne laal ko poora dhak liya ho
-bullishCandle = prevBearish and currBullish and engulfing
-
-// 3. Tezi ke sanket ki shartein (Conditions)
-isUptrend = close > ema50
-goodMomentum = rsi > 50 and rsi < 70
-
-// Final Signal
-teziSignal = bullishCandle and isUptrend and goodMomentum
-
-// 4. Chart par signal dikhayein
-plotshape(series=teziSignal, title="Tezi Signal", location=location.belowbar, color=color.green, style=shape.labelup, text="TEZI", textcolor=color.white, size=size.small)
  "symbol":"BSE:SBIN",
 "interval":"D",
 "timezone":"Asia/Kolkata",
@@ -187,6 +162,31 @@ plotshape(series=teziSignal, title="Tezi Signal", location=location.belowbar, co
 <button onclick="checkPattern()" style="width:100%;padding:12px;background:#6a00ff;color:white;border:none;border-radius:8px;font-weight:bold">Pattern Dekho</button>
 <div id="patternResult" style="margin-top:10px;font-weight:bold;color:black"></div>
 </div>
+//@version=5
+indicator("Tezi Ke Sanket (Bullish Signal)", overlay=true)
+
+// 1. Indicators ki settings
+ema50 = ta.ema(close, 50)
+rsi = ta.rsi(close, 14)
+
+// Chart par 50 EMA ki line dikhayein
+plot(ema50, color=color.blue, linewidth=2, title="50 EMA Trend Line")
+
+// 2. Bullish Engulfing Candle ki pehchan
+prevBearish = close[1] < open[1] // Pichli candle laal ho
+currBullish = close > open       // Current candle hari ho
+engulfing = close > open[1] and open < close[1] // Hari candle ne laal ko poora dhak liya ho
+bullishCandle = prevBearish and currBullish and engulfing
+
+// 3. Tezi ke sanket ki shartein (Conditions)
+isUptrend = close > ema50
+goodMomentum = rsi > 50 and rsi < 70
+
+// Final Signal
+teziSignal = bullishCandle and isUptrend and goodMomentum
+
+// 4. Chart par signal dikhayein
+plotshape(series=teziSignal, title="Tezi Signal", location=location.belowbar, color=color.green, style=shape.labelup, text="TEZI", textcolor=color.white, size=size.small)
 
 <script>
 function checkPattern(){
