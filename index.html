@@ -217,6 +217,24 @@ else{d.style.background='#2e7d32';d.innerHTML='🟢 SBIN 1050 ke upar hai: '+p+'
 checkSBIN();
 setInterval(checkSBIN,60000);
 </script>
+ <div id="signalBox" style="background:#333;color:white;padding:15px;border-radius:12px;margin:15px;font-weight:bold;text-align:center">Signal ban raha hai...</div>
+<script>
+async function checkAutoSignal(){
+try{
+let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/SBIN.BO?interval=1d&range=3mo'));
+let j=await r.json();
+let c=j.chart.result[0].indicators.quote[0].close.filter(x=>x);
+let p=c[c.length-1];
+let last20=c.slice(-20);
+let avg=last20.reduce((a,b)=>a+b,0)/last20.length;
+let d=document.getElementById('signalBox');
+if(p>avg*1.01){d.style.background='#2e7d32';d.innerHTML='🟢 SIGNAL: KHARIDO pe nazar rakho | Price '+p.toFixed(0)+' | 20 din average '+avg.toFixed(0);}
+else if(p<avg*0.99){d.style.background='#c62828';d.innerHTML='🔴 SIGNAL: BECHO / Door Raho | Price '+p.toFixed(0)+' | 20 din average '+avg.toFixed(0);}
+else{d.style.background='#ef6c00';d.innerHTML='🟠 SIGNAL: RUKO | Price '+p.toFixed(0)+' | 20 din average '+avg.toFixed(0);}
+}catch(e){document.getElementById('signalBox').innerHTML='Signal nahi bana, internet check karo';}
+}
+checkAutoSignal();
+</script>
  <!-- BANK NIFTY CHART -->
 <div style="background:#111; color:white; padding:15px; border-radius:10px; text-align:center; margin-top:15px;">
   <h3><h3>HDFC Bank - Live Chart</h3>
