@@ -162,6 +162,7 @@ new TradingView.widget({
 <button onclick="checkPattern()" style="width:100%;padding:12px;background:#6a00ff;color:white;border:none;border-radius:8px;font-weight:bold">Pattern Dekho</button>
 <div id="patternResult" style="margin-top:10px;font-weight:bold;color:black"></div>
 </div>
+ <!--
 //@version=5
 indicator("Tezi Ke Sanket (Bullish Signal)", overlay=true)
 
@@ -188,7 +189,8 @@ teziSignal = bullishCandle and isUptrend and goodMomentum
 // 4. Chart par signal dikhayein
 plotshape(series=teziSignal, title="Tezi Signal", location=location.belowbar, color=color.green, style=shape.labelup, text="TEZI", textcolor=color.white, size=size.small)
 
-<script>
+-->
+ <script>
 function checkPattern(){
 let a=parseFloat(document.getElementById('p1').value);
 let b=parseFloat(document.getElementById('p2').value);
