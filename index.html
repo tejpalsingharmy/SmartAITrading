@@ -202,6 +202,21 @@ if(b<a && b<c && Math.abs(a-c)<30){r.innerHTML="🔻 M PATTERN - Upar se Neeche 
 r.innerHTML="❌ Koi clear Pattern nahi";
  }
 </script>
+ <div id="sbinAlert" style="background:#555;color:white;padding:15px;border-radius:12px;margin:15px;font-weight:bold;text-align:center">SBIN price load ho raha hai...</div>
+<script>
+async function checkSBIN(){
+try{
+let r=await fetch('https://query1.finance.yahoo.com/v8/finance/chart/SBIN.BO?interval=1m&range=1d');
+let j=await r.json();
+let p=j.chart.result[0].meta.regularMarketPrice;
+let d=document.getElementById('sbinAlert');
+if(p<1050){d.style.background='#c62828';d.innerHTML='🔴 ALERT! SBIN 1050 ke neeche aa gaya: '+p;}
+else{d.style.background='#2e7d32';d.innerHTML='🟢 SBIN 1050 ke upar hai: '+p+' | Abhi Ruko';}
+}catch(e){document.getElementById('sbinAlert').innerHTML='Price nahi mila, internet check karo';}
+}
+checkSBIN();
+setInterval(checkSBIN,60000);
+</script>
  <!-- BANK NIFTY CHART -->
 <div style="background:#111; color:white; padding:15px; border-radius:10px; text-align:center; margin-top:15px;">
   <h3><h3>HDFC Bank - Live Chart</h3>
