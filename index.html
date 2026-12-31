@@ -225,6 +225,8 @@ let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('http
 let j=await r.json();
 let c=j.chart.result[0].indicators.quote[0].close.filter(x=>x);
 let p=c[c.length-1];
+ let a=document.getElementById('sbinAlert');
+a.style.background=p<1050?'#c62828':'#2e7d32';a.innerHTML=p<1050?'🔴 ALERT! SBIN 1050 ke neeche aa gaya: '+p.toFixed(0):'🟢 SBIN 1050 ke upar hai: '+p.toFixed(0)+' | Abhi Ruko';
 let last20=c.slice(-20);
 let avg=last20.reduce((a,b)=>a+b,0)/last20.length;
 let d=document.getElementById('signalBox');
