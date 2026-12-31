@@ -237,6 +237,30 @@ else{d.style.background='#ef6c00';d.innerHTML='🟠 SIGNAL: RUKO | Price '+p.toF
 }
 checkAutoSignal();
 </script>
+ <div id="scanBox"></div>
+<script>
+let shares=[['HDFC Bank','HDFCBANK.NS'],['Reliance','RELIANCE.NS'],['TCS','TCS.NS']];
+async function checkScanner(){
+let box=document.getElementById('scanBox');
+for(let s of shares){
+let d=document.createElement('div');
+d.style.cssText='background:#333;color:white;padding:15px;border-radius:12px;margin:15px;font-weight:bold;text-align:center';
+d.innerHTML=s[0]+' signal ban raha hai...';
+box.appendChild(d);
+try{
+let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+s[1]+'?interval=1d&range=3mo'));
+let j=await r.json();
+let c=j.chart.result[0].indicators.quote[0].close.filter(x=>x);
+let p=c[c.length-1];
+let avg=c.slice(-20).reduce((a,b)=>a+b,0)/20;
+if(p>avg*1.01){d.style.background='#2e7d32';d.innerHTML='🟢 '+s[0]+': KHARIDO pe nazar rakho | Price '+p.toFixed(0)+' | Average '+avg.toFixed(0);}
+else if(p<avg*0.99){d.style.background='#c62828';d.innerHTML='🔴 '+s[0]+': BECHO / Door Raho | Price '+p.toFixed(0)+' | Average '+avg.toFixed(0);}
+else{d.style.background='#ef6c00';d.innerHTML='🟠 '+s[0]+': RUKO | Price '+p.toFixed(0)+' | Average '+avg.toFixed(0);}
+}catch(e){d.innerHTML=s[0]+' ka price nahi mila';}
+}
+}
+checkScanner();
+</script>
  <!-- BANK NIFTY CHART -->
 <div style="background:#111; color:white; padding:15px; border-radius:10px; text-align:center; margin-top:15px;">
   <h3><h3>HDFC Bank - Live Chart</h3>
