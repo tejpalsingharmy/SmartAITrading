@@ -206,7 +206,7 @@ r.innerHTML="❌ Koi clear Pattern nahi";
 <script>
 async function checkSBIN(){
 try{
-let r=await fetch('https://query1.finance.yahoo.com/v8/finance/chart/SBIN.BO?interval=1m&range=1d');
+let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/SBIN.BO?interval=1m&range=1d'));
 let j=await r.json();
 let p=j.chart.result[0].meta.regularMarketPrice;
 let d=document.getElementById('sbinAlert');
