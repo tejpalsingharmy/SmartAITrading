@@ -1,5 +1,5 @@
 import json, os, urllib.request
-
+from datetime import datetime, timezone, timedelta
 def price_lao(symbol):
     url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?range=3mo&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -40,8 +40,11 @@ for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Relian
         signal = "RUKO"
     line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
     line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
-
+ghanta = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).hour
+sirshak = "Subah ka signal" if ghanta < 12 else "Dopahar ka signal"
+if ghanta >= 17: sirshak = "Shaam ka signal"
 message = "Subah ka signal\n" + "\n".join(line)
+message = sirshak + "\n" + "\n".join(line)
 url = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage"
 data = json.dumps({"chat_id": os.environ["CHAT_ID"], "text": message}).encode()
 req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
