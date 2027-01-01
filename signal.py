@@ -32,6 +32,7 @@ shares = shares + ["ADANIENT.NS","ADANIPORTS.NS","APOLLOHOSP.NS","BAJAJ-AUTO.NS"
 shares = [x if isinstance(x, tuple) else (x.replace(".NS", ""), x) for x in shares]
 shares = [x for x in shares if x[1] not in ("M&M.NS", "TATAMOTORS.NS")]
 shares = list(dict.fromkeys(shares))
+shares = list({x[1]: x for x in shares}.values())
 ruko = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     band = price_lao(symbol)
