@@ -21,7 +21,7 @@ def rsi(band):
     return round(100 - 100 / (1 + upar / neeche))
 
 line = []
-for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS")]:
+for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     band = price_lao(symbol)
     aaj, kal = band[-1], band[-2]
     badlav = round((aaj - kal) / kal * 100, 2)
