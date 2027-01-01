@@ -32,6 +32,8 @@ for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Relian
     aaj, kal = band[-1], band[-2]
     badlav = round((aaj - kal) / kal * 100, 2)
     r = rsi(band)
+    ausat50 = sum(band[-50:]) / len(band[-50:])
+    trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
     if r < 30:
         signal = "KHARIDO"
     elif r > 70:
@@ -40,6 +42,7 @@ for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Relian
         signal = "RUKO"
     line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
     line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
+    line.append("  " + trend + ", 50 din ausat: " + str(round(ausat50, 2)))
 ghanta = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).hour
 sirshak = "Subah ka signal" if ghanta < 12 else "Dopahar ka signal"
 if ghanta >= 17: sirshak = "Shaam ka signal"
