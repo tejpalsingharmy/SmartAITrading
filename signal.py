@@ -21,6 +21,12 @@ def rsi(band):
     return round(100 - 100 / (1 + upar / neeche))
 
 line = []
+nifty = price_lao("%5ENSEI")
+n_aaj, n_kal = nifty[-1], nifty[-2]
+n_badlav = round((n_aaj - n_kal) / n_kal * 100, 2)
+mood = "Bazaar UP" if n_badlav > 0 else "Bazaar DOWN"
+line.append("Nifty: " + str(round(n_aaj, 2)) + " badlav " + str(n_badlav) + "%, " + mood)
+line.append("")
 for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     band = price_lao(symbol)
     aaj, kal = band[-1], band[-2]
