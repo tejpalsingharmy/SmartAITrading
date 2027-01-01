@@ -39,7 +39,7 @@ majboot = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
    try: band = price_lao(symbol)
    except: continue
-    aaj, kal = band[-1], band[-2]
+   aaj, kal = band[-1], band[-2]
     badlav = round((aaj - kal) / kal * 100, 2)
     r = rsi(band)
     ausat50 = sum(band[-50:]) / len(band[-50:])
