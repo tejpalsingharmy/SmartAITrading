@@ -27,7 +27,8 @@ n_badlav = round((n_aaj - n_kal) / n_kal * 100, 2)
 mood = "Bazaar UP" if n_badlav > 0 else "Bazaar DOWN"
 line.append("Nifty: " + str(round(n_aaj, 2)) + " badlav " + str(n_badlav) + "%, " + mood)
 line.append("")
-for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
+shares = [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS"), ("ICICI Bank", "ICICIBANK.NS"), ("TCS", "TCS.NS"), ("Airtel", "BHARTIARTL.NS"), ("L&T", "LT.NS"), ("HUL", "HINDUNILVR.NS"), ("Bajaj Finance", "BAJFINANCE.NS"), ("Kotak Bank", "KOTAKBANK.NS"), ("Axis Bank", "AXISBANK.NS"), ("Sun Pharma", "SUNPHARMA.NS"), ("Maruti", "MARUTI.NS"), ("Titan", "TITAN.NS"), ("UltraTech", "ULTRACEMCO.NS"), ("NTPC", "NTPC.NS"), ("PowerGrid", "POWERGRID.NS"), ("Mahindra", "M%26M.NS")]
+for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     band = price_lao(symbol)
     aaj, kal = band[-1], band[-2]
     badlav = round((aaj - kal) / kal * 100, 2)
