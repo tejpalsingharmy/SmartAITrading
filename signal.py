@@ -1,0 +1,42 @@
+import json, os, urllib.request
+
+def price_lao(symbol):
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?range=3mo&interval=1d"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    data = json.load(urllib.request.urlopen(req))
+    result = data["chart"]["result"][0]
+    band = [x for x in result["indicators"]["quote"][0]["close"] if x]
+    return band
+
+def rsi(band):
+    upar, neeche = 0, 0
+    for i in range(-14, 0):
+        fark = band[i] - band[i-1]
+        if fark > 0:
+            upar += fark
+        else:
+            neeche -= fark
+    if neeche == 0:
+        return 100
+    return round(100 - 100 / (1 + upar / neeche))
+
+line = []
+for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS")]:
+    band = price_lao(symbol)
+    aaj, kal = band[-1], band[-2]
+    badlav = round((aaj - kal) / kal * 100, 2)
+    r = rsi(band)
+    if r < 30:
+        signal = "KHARIDO"
+    elif r > 70:
+        signal = "BECHO"
+    else:
+        signal = "RUKO"
+    line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
+
+message = "Subah ka signal\n" + "\n".join(line)
+url = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage"
+data = json.dumps({"chat_id": os.environ["CHAT_ID"], "text": message}).encode()
+req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+urllib.request.urlopen(req)
+print(message)
