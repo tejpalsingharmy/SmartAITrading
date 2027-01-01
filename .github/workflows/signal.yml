@@ -7,6 +7,9 @@ jobs:
   bhejo:
     runs-on: ubuntu-latest
     steps:
-      - name: Telegram pe message
-        run: |
-          curl -s -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.CHAT_ID }}" -d text="Namaste Tejpal ji, automation chalu ho gaya"
+      - uses: actions/checkout@v4
+      - name: Signal bhejo
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python signal.py
