@@ -33,7 +33,7 @@ for naam, symbol in [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Relian
     else:
         signal = "RUKO"
     line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
-        line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
+    line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
 
 message = "Subah ka signal\n" + "\n".join(line)
 url = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage"
