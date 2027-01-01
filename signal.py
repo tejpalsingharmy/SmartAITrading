@@ -37,7 +37,7 @@ shares = list({x[1]: x for x in shares}.values())
 ruko = []
 majboot = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
-   try: band = price_lao(symbol)
+    try: band = price_lao(symbol)
     except: continue
     aaj, kal = band[-1], band[-2]
     badlav = round((aaj - kal) / kal * 100, 2)
