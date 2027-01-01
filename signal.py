@@ -35,13 +35,18 @@ shares = [x for x in shares if x[1] not in ("M&M.NS", "TATAMOTORS.NS")]
 shares = list(dict.fromkeys(shares))
 shares = list({x[1]: x for x in shares}.values())
 ruko = []
+majboot = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
-    band = price_lao(symbol)
+   try: band = price_lao(symbol)
+   except: continue
     aaj, kal = band[-1], band[-2]
     badlav = round((aaj - kal) / kal * 100, 2)
     r = rsi(band)
     ausat50 = sum(band[-50:]) / len(band[-50:])
     trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
+    raftaar = round((aaj / band[-22] - 1) * 100, 1) if len(band) > 22 else 0
+    number = (2 if trend == "Trend UP" else 0) + (2 if 40 <= r <= 65 else 0) + (2 if raftaar > 3 else 1 if raftaar > 0 else 0) + (1 if aaj >= max(band[-50:]) * 0.95 else 0)
+    majboot.append((number, naam, raftaar, r))
     if r < 30 and trend == "Trend UP":
         signal = "KHARIDO"
     elif r > 70 and trend == "Trend DOWN":
@@ -54,6 +59,11 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     line.append("  " + trend + ", 50 din ausat: " + str(round(ausat50, 2)))
     line.append("")
 line.append("RUKO wale: " + ", ".join(ruko))
+majboot.sort(reverse=True)
+line.append("")
+line.append("1 Mahine ke Majboot Share:")
+for number, naam2, raftaar2, r2 in majboot[:5]:
+    line.append(naam2 + " Number " + str(number) + "/7, 1 mahina " + str(raftaar2) + "%, RSI " + str(r2))
 ghanta = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).hour
 sirshak = "Subah ka signal" if ghanta < 12 else "Dopahar ka signal"
 if ghanta >= 17: sirshak = "Shaam ka signal"
