@@ -31,6 +31,7 @@ shares = [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIA
 shares = shares + ["ADANIENT.NS","ADANIPORTS.NS","APOLLOHOSP.NS","BAJAJ-AUTO.NS","BAJAJFINSV.NS","BPCL.NS","BRITANNIA.NS","CIPLA.NS","COALINDIA.NS","DRREDDY.NS","EICHERMOT.NS","GRASIM.NS","HEROMOTOCO.NS","HINDALCO.NS","INDUSINDBK.NS","JSWSTEEL.NS","M&M.NS","NTPC.NS","NESTLEIND.NS","ONGC.NS","POWERGRID.NS","SHRIRAMFIN.NS","TATACONSUM.NS","TATAMOTORS.NS","TATASTEEL.NS","TECHM.NS","TRENT.NS","BEL.NS","JIOFIN.NS","ETERNAL.NS"]
 shares = [x if isinstance(x, tuple) else (x.replace(".NS", ""), x) for x in shares]
 shares = [x for x in shares if x[1] not in ("M&M.NS", "TATAMOTORS.NS")]
+shares = list(dict.fromkeys(shares))
 ruko = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     band = price_lao(symbol)
