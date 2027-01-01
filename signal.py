@@ -36,9 +36,9 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     r = rsi(band)
     ausat50 = sum(band[-50:]) / len(band[-50:])
     trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
-    if r < 30:
+    if r < 30 and trend == "Trend UP":
         signal = "KHARIDO"
-    elif r > 70:
+    elif r > 70 and trend == "Trend DOWN":
         signal = "BECHO"
     else:
         signal = "RUKO"
