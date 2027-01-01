@@ -28,6 +28,7 @@ mood = "Bazaar UP" if n_badlav > 0 else "Bazaar DOWN"
 line.append("Nifty: " + str(round(n_aaj, 2)) + " badlav " + str(n_badlav) + "%, " + mood)
 line.append("")
 shares = [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS"), ("ICICI Bank", "ICICIBANK.NS"), ("TCS", "TCS.NS"), ("Airtel", "BHARTIARTL.NS"), ("L&T", "LT.NS"), ("HUL", "HINDUNILVR.NS"), ("Bajaj Finance", "BAJFINANCE.NS"), ("Kotak Bank", "KOTAKBANK.NS"), ("Axis Bank", "AXISBANK.NS"), ("Sun Pharma", "SUNPHARMA.NS"), ("Maruti", "MARUTI.NS"), ("Titan", "TITAN.NS"), ("UltraTech", "ULTRACEMCO.NS"), ("NTPC", "NTPC.NS"), ("PowerGrid", "POWERGRID.NS"), ("Mahindra", "M%26M.NS")]
+ruko = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     band = price_lao(symbol)
     aaj, kal = band[-1], band[-2]
@@ -41,9 +42,12 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
         signal = "BECHO"
     else:
         signal = "RUKO"
+            if signal == "RUKO": ruko.append(naam + " RSI " + str(r)); continue
     line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
     line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
     line.append("  " + trend + ", 50 din ausat: " + str(round(ausat50, 2)))
+    line.append("")
+line.append("RUKO wale: " + ", ".join(ruko))
 ghanta = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).hour
 sirshak = "Subah ka signal" if ghanta < 12 else "Dopahar ka signal"
 if ghanta >= 17: sirshak = "Shaam ka signal"
