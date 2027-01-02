@@ -81,13 +81,5 @@ message = "Subah ka signal\n" + "\n".join(line)
 message = sirshak + "\n" + "\n".join(line)
 url = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage"
 for hissa in [message[i:i+3500] for i in range(0, len(message), 3500)]: data = json.dumps({"chat_id": os.environ["CHAT_ID"], "text": hissa}).encode(); urllib.request.urlopen(urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}))
-chart.sort(reverse=True)
-for number5, raftaar5, naam5, band5 in chart[:3]:
-    ma = [round(sum(band5[max(0, i-49):i+1]) / len(band5[max(0, i-49):i+1]), 2) for i in range(len(band5))]
-    config = {"type": "line", "data": {"labels": list(range(len(band5))), "datasets": [{"label": naam5, "data": [round(x, 2) for x in band5], "borderColor": "blue", "fill": False, "pointRadius": 0}, {"label": "50 din average", "data": ma, "borderColor": "orange", "fill": False, "pointRadius": 0}]}, "options": {"title": {"display": True, "text": naam5 + " Chart (90 din)"}}}
-    photo = "https://quickchart.io/chart?w=800&h=450&c=" + urllib.parse.quote(json.dumps(config))
-    url2 = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendPhoto"
-    data2 = json.dumps({"chat_id": os.environ["CHAT_ID"], "photo": photo, "caption": naam5 + " ka chart"}).encode()
-    req2 = urllib.request.Request(url2, data=data2, headers={"Content-Type": "application/json"})
-    urllib.request.urlopen(req2)
+
 print(message)
