@@ -1,7 +1,7 @@
 import json, os, urllib.request
 from datetime import datetime, timezone, timedelta
 def price_lao(symbol):
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?range=3mo&interval=1d"
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?range=1y&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     data = json.load(urllib.request.urlopen(req))
     result = data["chart"]["result"][0]
@@ -24,7 +24,7 @@ line = []
 nifty = price_lao("%5ENSEI")
 n_aaj, n_kal = nifty[-1], nifty[-2]
 n_badlav = round((n_aaj - n_kal) / n_kal * 100, 2)
-mood = "Bazaar UP" if n_badlav > 0 else "Bazaar DOWN"
+mood = ("Bazaar UP" if n_badlav > 0 else "Bazaar DOWN") + ", " + ("Trend UP" if n_aaj > sum(nifty[-50:])/50 else "Trend DOWN")
 line.append("Nifty: " + str(round(n_aaj, 2)) + " badlav " + str(n_badlav) + "%, " + mood)
 line.append("")
 shares = [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS"), ("ICICI Bank", "ICICIBANK.NS"), ("TCS", "TCS.NS"), ("Airtel", "BHARTIARTL.NS"), ("L&T", "LT.NS"), ("HUL", "HINDUNILVR.NS"), ("Bajaj Finance", "BAJFINANCE.NS"), ("Kotak Bank", "KOTAKBANK.NS"), ("Axis Bank", "AXISBANK.NS"), ("Sun Pharma", "SUNPHARMA.NS"), ("Maruti", "MARUTI.NS"), ("Titan", "TITAN.NS"), ("UltraTech", "ULTRACEMCO.NS"), ("NTPC", "NTPC.NS"), ("PowerGrid", "POWERGRID.NS"), ("Mahindra", "M%26M.NS")]
@@ -46,7 +46,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
     raftaar = round((aaj / band[-22] - 1) * 100, 1) if len(band) > 22 else 0
     number = (2 if trend == "Trend UP" else 0) + (2 if 40 <= r <= 65 else 0) + (2 if raftaar > 3 else 1 if raftaar > 0 else 0) + (1 if aaj >= max(band[-50:]) * 0.95 else 0)
-    majboot.append((number, raftaar, naam, r))
+    majboot.append((number, raftaar, naam, r, aaj, round((max(band)-aaj)/max(band)*100, 1)))
     if r < 30 and trend == "Trend UP":
         signal = "KHARIDO"
     elif r > 70 and trend == "Trend DOWN":
@@ -62,8 +62,8 @@ line.append("RUKO wale: " + ", ".join(ruko))
 majboot.sort(reverse=True)
 line.append("")
 line.append("1 Mahine ke Majboot Share:")
-for number, naam2, raftaar2, r2 in majboot[:5]:
-    line.append(naam2 + " Number " + str(number) + "/7, 1 mahina " + str(raftaar2) + "%, RSI " + str(r2))
+for number, raftaar2, naam2, r2, daam2, doori2 in majboot[:5]:
+        line.append(naam2 + " Number " + str(number) + "/7, 1 mahina " + str(raftaar2) + "%, RSI " + str(r2) + ", Daam " + str(round(daam2, 2)) + " rupaye, unchai se " + str(doori2) + "% neeche")
 ghanta = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).hour
 sirshak = "Subah ka signal" if ghanta < 12 else "Dopahar ka signal"
 if ghanta >= 17: sirshak = "Shaam ka signal"
