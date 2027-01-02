@@ -57,7 +57,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
     line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
     line.append("  " + trend + ", 50 din ausat: " + str(round(ausat50, 2)))
-    line.append("")
+    line.append("   10000 me " + str(int(10000 // aaj)) + " share aayenge, Stop Loss laga to loss lagbhag " + str(round(int(10000 // aaj) * aaj * 0.02)) + " rupaye" if signal == "KHARIDO" and aaj <= 10000 else ("   Share 10000 se mehnga hai, 1 share ke liye zyada paisa chahiye" if signal == "KHARIDO" else ""))
 line.append("RUKO: " + str(len(ruko)) + " share")
 majboot.sort(reverse=True)
 line.append("")
