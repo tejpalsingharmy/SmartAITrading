@@ -47,7 +47,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     raftaar = round((aaj / band[-22] - 1) * 100, 1) if len(band) > 22 else 0
     number = (2 if trend == "Trend UP" else 0) + (2 if 40 <= r <= 65 else 0) + (2 if raftaar > 3 else 1 if raftaar > 0 else 0) + (1 if aaj >= max(band[-50:]) * 0.95 else 0)
     majboot.append((number, raftaar, naam, r, aaj, round((max(band)-aaj)/max(band)*100, 1), badlav)); kamzor.append((raftaar, naam, number, r, aaj, badlav)) if number <= 2 else None; analysis.append((number, raftaar, naam + " ka analysis:\nDaam " + str(round(aaj, 2)) + ", aaj " + str(badlav) + "%, 1 mahina " + str(raftaar) + "%\nTrend: 50 din average " + str(round(ausat50, 2)) + " se " + ("UPAR" if aaj > ausat50 else "NEECHE") + ", 200 din average " + str(round(sum(band[-200:])/len(band[-200:]), 2)) + " se " + ("UPAR" if aaj > sum(band[-200:])/len(band[-200:]) else "NEECHE") + "\nRSI " + str(r) + ", Support " + str(round(min(band[-20:]), 2)) + ", Resistance " + str(round(max(band[-20:]), 2)) + "\n52 hafte: unchai " + str(round(max(band), 2)) + ", nichai " + str(round(min(band), 2)) + "\nTarget 1: " + str(round(max(band[-20:]), 2)) + ", Target 2: " + str(round(aaj*1.08, 2)) + ", Stop Loss: " + str(round(min(band[-20:])*0.98, 2)))); chart.append((number, raftaar, naam, band[-90:]))
-        if 40 <= r <= 65 and trend == "Trend UP": signal = "KHARIDO"
+    if 40 <= r <= 65 and trend == "Trend UP": signal = "KHARIDO"
         
     elif r > 70 and trend == "Trend DOWN":
         signal = "BECHO"
