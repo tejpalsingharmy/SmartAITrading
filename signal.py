@@ -35,7 +35,7 @@ shares = [x for x in shares if x[1] not in ("M&M.NS", "TATAMOTORS.NS")]
 shares = list(dict.fromkeys(shares))
 shares = list({x[1]: x for x in shares}.values())
 ruko = []
-majboot = []; kamzor = []; analysis = []
+majboot = []; kamzor = []; analysis = []; chart = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     try: band = price_lao(symbol)
     except: continue
@@ -46,7 +46,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
     raftaar = round((aaj / band[-22] - 1) * 100, 1) if len(band) > 22 else 0
     number = (2 if trend == "Trend UP" else 0) + (2 if 40 <= r <= 65 else 0) + (2 if raftaar > 3 else 1 if raftaar > 0 else 0) + (1 if aaj >= max(band[-50:]) * 0.95 else 0)
-    majboot.append((number, raftaar, naam, r, aaj, round((max(band)-aaj)/max(band)*100, 1), badlav)); kamzor.append((raftaar, naam, number, r, aaj, badlav)) if number <= 2 else None; analysis.append((number, raftaar, naam + " ka analysis:\nDaam " + str(round(aaj, 2)) + ", aaj " + str(badlav) + "%, 1 mahina " + str(raftaar) + "%\nTrend: 50 din average " + str(round(ausat50, 2)) + " se " + ("UPAR" if aaj > ausat50 else "NEECHE") + ", 200 din average " + str(round(sum(band[-200:])/len(band[-200:]), 2)) + " se " + ("UPAR" if aaj > sum(band[-200:])/len(band[-200:]) else "NEECHE") + "\nRSI " + str(r) + ", Support " + str(round(min(band[-20:]), 2)) + ", Resistance " + str(round(max(band[-20:]), 2)) + "\n52 hafte: unchai " + str(round(max(band), 2)) + ", nichai " + str(round(min(band), 2)) + "\nTarget 1: " + str(round(max(band[-20:]), 2)) + ", Target 2: " + str(round(aaj*1.08, 2)) + ", Stop Loss: " + str(round(min(band[-20:])*0.98, 2))))
+    majboot.append((number, raftaar, naam, r, aaj, round((max(band)-aaj)/max(band)*100, 1), badlav)); kamzor.append((raftaar, naam, number, r, aaj, badlav)) if number <= 2 else None; analysis.append((number, raftaar, naam + " ka analysis:\nDaam " + str(round(aaj, 2)) + ", aaj " + str(badlav) + "%, 1 mahina " + str(raftaar) + "%\nTrend: 50 din average " + str(round(ausat50, 2)) + " se " + ("UPAR" if aaj > ausat50 else "NEECHE") + ", 200 din average " + str(round(sum(band[-200:])/len(band[-200:]), 2)) + " se " + ("UPAR" if aaj > sum(band[-200:])/len(band[-200:]) else "NEECHE") + "\nRSI " + str(r) + ", Support " + str(round(min(band[-20:]), 2)) + ", Resistance " + str(round(max(band[-20:]), 2)) + "\n52 hafte: unchai " + str(round(max(band), 2)) + ", nichai " + str(round(min(band), 2)) + "\nTarget 1: " + str(round(max(band[-20:]), 2)) + ", Target 2: " + str(round(aaj*1.08, 2)) + ", Stop Loss: " + str(round(min(band[-20:])*0.98, 2)))); chart.append((number, raftaar, naam, band[-90:]))
     if r < 30 and trend == "Trend UP":
         signal = "KHARIDO"
     elif r > 70 and trend == "Trend DOWN":
@@ -83,4 +83,13 @@ url = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage"
 data = json.dumps({"chat_id": os.environ["CHAT_ID"], "text": message}).encode()
 req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
 urllib.request.urlopen(req)
+chart.sort(reverse=True)
+for number5, raftaar5, naam5, band5 in chart[:3]:
+    ma = [round(sum(band5[max(0, i-49):i+1]) / len(band5[max(0, i-49):i+1]), 2) for i in range(len(band5))]
+    config = {"type": "line", "data": {"labels": list(range(len(band5))), "datasets": [{"label": naam5, "data": [round(x, 2) for x in band5], "borderColor": "blue", "fill": False, "pointRadius": 0}, {"label": "50 din average", "data": ma, "borderColor": "orange", "fill": False, "pointRadius": 0}]}, "options": {"title": {"display": True, "text": naam5 + " Chart (90 din)"}}}
+    photo = "https://quickchart.io/chart?w=800&h=450&c=" + urllib.parse.quote(json.dumps(config))
+    url2 = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendPhoto"
+    data2 = json.dumps({"chat_id": os.environ["CHAT_ID"], "photo": photo, "caption": naam5 + " ka chart"}).encode()
+    req2 = urllib.request.Request(url2, data=data2, headers={"Content-Type": "application/json"})
+    urllib.request.urlopen(req2)
 print(message)
