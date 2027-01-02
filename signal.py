@@ -24,8 +24,8 @@ line = []
 nifty = price_lao("%5ENSEI")
 n_aaj, n_kal = nifty[-1], nifty[-2]
 n_badlav = round((n_aaj - n_kal) / n_kal * 100, 2)
-mood = ("Bazaar UP" if n_badlav > 0 else "Bazaar DOWN") + ", " + ("Trend UP" if n_aaj > sum(nifty[-50:])/50 else "Trend DOWN")
-line.append("Nifty: " + str(round(n_aaj, 2)) + " badlav " + str(n_badlav) + "%, " + mood)
+mood = ("Bazaar UP" if n_badlav > 0 else "Bazaar DOWN") + ", " + ("Trend UP" if n_aaj > sum(nifty[-200:]) / len(nifty[-200:]) else "Trend DOWN"); salah = "Salah: Kharid sakte ho, bazaar majboot hai" if n_aaj > sum(nifty[-200:]) / len(nifty[-200:]) and n_aaj > sum(nifty[-50:]) / 50 else ("Salah: Sambhal kar, bazaar kamzor hai, naya paisa mat lagao" if n_aaj < sum(nifty[-200:]) / len(nifty[-200:]) else "Salah: Thoda ruk kar dekho, bazaar beech me hai")
+line.append("Nifty: " + str(round(n_aaj, 2)) + " badlav " + str(n_badlav) + "%, " + mood); line.append(salah)
 line.append("")
 shares = [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS"), ("ICICI Bank", "ICICIBANK.NS"), ("TCS", "TCS.NS"), ("Airtel", "BHARTIARTL.NS"), ("L&T", "LT.NS"), ("HUL", "HINDUNILVR.NS"), ("Bajaj Finance", "BAJFINANCE.NS"), ("Kotak Bank", "KOTAKBANK.NS"), ("Axis Bank", "AXISBANK.NS"), ("Sun Pharma", "SUNPHARMA.NS"), ("Maruti", "MARUTI.NS"), ("Titan", "TITAN.NS"), ("UltraTech", "ULTRACEMCO.NS"), ("NTPC", "NTPC.NS"), ("PowerGrid", "POWERGRID.NS"), ("Mahindra", "M%26M.NS")]
 shares = shares + ["ADANIENT.NS","ADANIPORTS.NS","APOLLOHOSP.NS","BAJAJ-AUTO.NS","BAJAJFINSV.NS","BPCL.NS","BRITANNIA.NS","CIPLA.NS","COALINDIA.NS","DRREDDY.NS","EICHERMOT.NS","GRASIM.NS","HEROMOTOCO.NS","HINDALCO.NS","INDUSINDBK.NS","JSWSTEEL.NS","M&M.NS","NTPC.NS","NESTLEIND.NS","ONGC.NS","POWERGRID.NS","SHRIRAMFIN.NS","TATACONSUM.NS","TATAMOTORS.NS","TATASTEEL.NS","TECHM.NS","TRENT.NS","BEL.NS","JIOFIN.NS","ETERNAL.NS"]
