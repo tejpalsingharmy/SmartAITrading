@@ -53,7 +53,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
         signal = "BECHO"
     else:
         signal = "RUKO"
-    if signal == "RUKO" or number < 7 or len(line) > 28: ruko.append(naam + " RSI " + str(r)) if signal == "RUKO" else None; continue
+    if signal == "RUKO" or number < 7 or len(line) > 16: ruko.append(naam + " RSI " + str(r)) if signal == "RUKO" else None; continue
     line.append(naam + ": " + str(round(aaj, 2)) + " rupaye, badlav " + str(badlav) + "%, RSI " + str(r) + ", Signal: " + signal)
     line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
     line.append("  " + trend + ", 50 din ausat: " + str(round(ausat50, 2)))
