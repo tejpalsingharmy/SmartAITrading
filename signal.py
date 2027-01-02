@@ -46,7 +46,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
     raftaar = round((aaj / band[-22] - 1) * 100, 1) if len(band) > 22 else 0
     number = (2 if trend == "Trend UP" else 0) + (2 if 40 <= r <= 65 else 0) + (2 if raftaar > 3 else 1 if raftaar > 0 else 0) + (1 if aaj >= max(band[-50:]) * 0.95 else 0)
-    majboot.append((number, naam, raftaar, r))
+    majboot.append((number, raftaar, naam, r))
     if r < 30 and trend == "Trend UP":
         signal = "KHARIDO"
     elif r > 70 and trend == "Trend DOWN":
