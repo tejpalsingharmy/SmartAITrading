@@ -35,7 +35,7 @@ shares = [x for x in shares if x[1] not in ("M&M.NS", "TATAMOTORS.NS")]
 shares = list(dict.fromkeys(shares))
 shares = list({x[1]: x for x in shares}.values())
 ruko = []
-majboot = []
+majboot = []; kamzor = []
 for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"), ("Reliance", "RELIANCE.NS"), ("Infosys", "INFY.NS"), ("ITC", "ITC.NS")]:
     try: band = price_lao(symbol)
     except: continue
@@ -46,7 +46,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     trend = "Trend UP" if aaj > ausat50 else "Trend DOWN"
     raftaar = round((aaj / band[-22] - 1) * 100, 1) if len(band) > 22 else 0
     number = (2 if trend == "Trend UP" else 0) + (2 if 40 <= r <= 65 else 0) + (2 if raftaar > 3 else 1 if raftaar > 0 else 0) + (1 if aaj >= max(band[-50:]) * 0.95 else 0)
-    majboot.append((number, raftaar, naam, r, aaj, round((max(band)-aaj)/max(band)*100, 1)))
+        majboot.append((number, raftaar, naam, r, aaj, round((max(band)-aaj)/max(band)*100, 1))); kamzor.append((raftaar, naam, number, r, aaj)) if number <= 2 else None
     if r < 30 and trend == "Trend UP":
         signal = "KHARIDO"
     elif r > 70 and trend == "Trend DOWN":
@@ -64,6 +64,11 @@ line.append("")
 line.append("1 Mahine ke Majboot Share:")
 for number, raftaar2, naam2, r2, daam2, doori2 in majboot[:5]:
         line.append(naam2 + " Number " + str(number) + "/7, 1 mahina " + str(raftaar2) + "%, RSI " + str(r2) + ", Daam " + str(round(daam2, 2)) + " rupaye, unchai se " + str(doori2) + "% neeche")
+line.append("")
+line.append("Kamzor share (bikri socho):")
+kamzor.sort()
+for raftaar3, naam3, number3, r3, daam3 in kamzor[:5]:
+    line.append(naam3 + " Number " + str(number3) + "/7, 1 mahina " + str(raftaar3) + "%, RSI " + str(r3) + ", Daam " + str(round(daam3, 2)) + " rupaye")
 ghanta = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).hour
 sirshak = "Subah ka signal" if ghanta < 12 else "Dopahar ka signal"
 if ghanta >= 17: sirshak = "Shaam ka signal"
