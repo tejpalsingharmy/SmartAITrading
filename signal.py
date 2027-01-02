@@ -58,7 +58,7 @@ for naam, symbol in shares or  [("SBIN", "SBIN.NS"), ("HDFC Bank", "HDFCBANK.NS"
     line.append("  Target: " + str(round(aaj * 1.03, 2)) + ", Stop Loss: " + str(round(aaj * 0.98, 2)))
     line.append("  " + trend + ", 50 din ausat: " + str(round(ausat50, 2)))
     line.append("")
-line.append("RUKO wale: " + ", ".join(ruko))
+line.append("RUKO: " + str(len(ruko)) + " share")
 majboot.sort(reverse=True)
 line.append("")
 line.append("1 Mahine ke Majboot Share:")
